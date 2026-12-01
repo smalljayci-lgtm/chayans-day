@@ -73,7 +73,7 @@ p, h1, h2, h3, ul { margin: 0; padding: 0; }
 
 /* Chapter 1: section1 */
 .section1 .h1 { position: absolute; left: 306px; top: 93px; display: flex; align-items: center; width: 829px; height: 153px; }
-.section1 .h1 img { opacity: .8; }
+.section1 .h1 img { opacity: 1; }
 .section1 .chapter-illustration { position: absolute; left: 447px; top: 232px; width: 566px; height: 526px; }
 .section1 .chapter-illustration .tea-process-frame { position: absolute; inset: -7.5%; width: 115%; height: 115%; object-fit: contain; opacity: 0; transition: opacity .22s ease, transform .22s ease; }
 .section1 .chapter-illustration .tea-process-frame:first-child { opacity: 1; }
