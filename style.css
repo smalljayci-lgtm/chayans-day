@@ -6,6 +6,7 @@ img { display: block; max-width: none; }
 a { color: inherit; text-decoration: none; }
 p, h1, h2, h3, ul { margin: 0; padding: 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.tea-falling-cup { position: fixed; z-index: 35; left: 0; top: 0; object-fit: contain; pointer-events: none; transform-origin: center center; transition: transform .18s ease-out; will-change: transform, width, height, opacity; }
 .page { position: relative; width: 1440px; height: calc(600vh + 600px); margin: 0 auto; overflow: clip; background: #fefaf4; zoom: min(1, calc(100vw / 1440px)); timeline-scope: --section-1, --section-2, --section-3, --section-4, --section-5, --section-6; }
 .page > .background { position: absolute; inset: 0 0 600px; background: url("https://res.cloudinary.com/x9shjvco/image/upload/v1790147217/background.webp") top left / 1440px 3014px repeat-y; pointer-events: none; }
 
@@ -129,8 +130,8 @@ p, h1, h2, h3, ul { margin: 0; padding: 0; }
 /* Chapter 2: section2 */
 .section2 .chapter-illustration { position: absolute; left: 380px; top: 34px; width: 559px; height: 832px; }
 .section2 .chapter-illustration img { position: absolute; }
-.section2 .hand { z-index: 2; left: 207px; top: 0; width: 281px; height: 270px; }
-.section2 .bag { z-index: 1; left: 121px; top: 130px; width: 438px; height: 702px; object-fit: cover; }
+.section2 .hand { z-index: 2; left: 207px; top: 64px; width: 281px; height: 270px; transform: translate(var(--cursor-x, 0), var(--cursor-y, 0)); transition: transform .18s ease-out; }
+.section2 .bag { z-index: 1; left: 121px; top: 194px; width: 438px; height: 702px; object-fit: cover; transform: translate(var(--cursor-x, 0), var(--cursor-y, 0)); transition: transform .18s ease-out; }
 .section2 .signet { left: 0; top: 485px; width: 121px; height: 177px; }
 .section2 .sidebar-text { left: 1123px; top: 316px; width: 188px; height: 364px; }
 .section2 .sidebar-text > .h2 { height: 364px; }
@@ -285,8 +286,8 @@ p, h1, h2, h3, ul { margin: 0; padding: 0; }
   .section-pagination img { width: 16px; height: 16px; }
 
   .section2 .chapter-illustration { left: 13%; top: 12%; width: 64%; height: 67%; }
-  .section2 .hand { left: 37%; top: 0; width: 45%; height: auto; }
-  .section2 .bag { left: 18%; top: 12%; width: 67%; height: auto; }
+  .section2 .hand { left: 37%; top: 0; width: 45%; height: auto; transform: translate(var(--cursor-x, 0), calc(48px + var(--cursor-y, 0))); }
+  .section2 .bag { left: 18%; top: 12%; width: 67%; height: auto; transform: translate(var(--cursor-x, 0), calc(48px + var(--cursor-y, 0))); }
   .section2 .signet { left: 0; top: 55%; width: 19%; height: auto; }
 
   .section3 .yuelu-gate { left: 6%; top: 16%; width: 72%; height: auto; }

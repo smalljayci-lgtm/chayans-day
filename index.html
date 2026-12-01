@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chayan's Day|一天长沙 一杯茶</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <div class="page">
@@ -213,6 +213,171 @@
       </div>
     </footer>
   </div>
+  <script>
+    (() => {
+      const section1 = document.querySelector('#section1');
+      const section2 = document.querySelector('#section2');
+      const finishedCup = document.querySelector('.section1 .tea-process-frame:nth-child(5)');
+      const bag = document.querySelector('.section2 .bag');
+      const step5 = document.querySelector('#mix-step-5');
+
+      if (!section1 || !section2 || !finishedCup || !bag || !step5) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      let fallingCup = null;
+      let startRect = null;
+      let frameRequested = false;
+      let finishedRequested = step5.checked;
+      let cursorEnabled = false;
+      let cursorBaseCenter = null;
+      let cursorPointer = null;
+
+      const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+      const easeInOut = value => value < 0.5
+        ? 4 * value * value * value
+        : 1 - Math.pow(-2 * value + 2, 3) / 2;
+      const resetCursor = () => {
+        cursorEnabled = false;
+        cursorBaseCenter = null;
+        cursorPointer = null;
+        section2.style.setProperty('--cursor-x', '0px');
+        section2.style.setProperty('--cursor-y', '0px');
+      };
+
+      const updateDrop = () => {
+        frameRequested = false;
+
+        if (!finishedRequested) {
+          if (fallingCup) fallingCup.remove();
+          fallingCup = null;
+          startRect = null;
+          resetCursor();
+          return;
+        }
+
+        const section2Rect = section2.getBoundingClientRect();
+        if (section2Rect.bottom <= window.innerHeight * 0.5) {
+          if (fallingCup) fallingCup.remove();
+          fallingCup = null;
+          startRect = null;
+          resetCursor();
+          return;
+        }
+        const progress = clamp((window.innerHeight - section2Rect.top) / window.innerHeight, 0, 1);
+        const dropProgress = clamp((progress - 0.08) / 0.92, 0, 1);
+
+        if (progress <= 0) {
+          if (fallingCup) fallingCup.remove();
+          fallingCup = null;
+          startRect = null;
+          resetCursor();
+          return;
+        }
+
+        if (!fallingCup) {
+          startRect = finishedCup.getBoundingClientRect();
+          fallingCup = document.createElement('img');
+          fallingCup.className = 'tea-falling-cup';
+          fallingCup.src = 'https://res.cloudinary.com/x9shjvco/image/upload/v1796030444/05-finished.webp';
+          fallingCup.alt = '';
+          fallingCup.setAttribute('aria-hidden', 'true');
+          document.body.appendChild(fallingCup);
+        }
+
+        if (startRect.width === 0 || startRect.height === 0) {
+          fallingCup.remove();
+          fallingCup = null;
+          return;
+        }
+
+        const eased = easeInOut(dropProgress);
+        const bagRect = bag.getBoundingClientRect();
+        const startWidth = startRect.width;
+        const startHeight = startRect.height;
+        const startCenterX = startRect.left + startRect.width / 2;
+        const startCenterY = startRect.top + startRect.height / 2;
+        const targetCenterX = cursorEnabled && cursorPointer
+          ? cursorPointer.x + bagRect.width * 0.06
+          : bagRect.left + bagRect.width * 0.56;
+        const targetCenterY = cursorEnabled && cursorPointer
+          ? cursorPointer.y - bagRect.height * 0.28
+          : bagRect.top + bagRect.height * 0.22;
+        const centerX = startCenterX + (targetCenterX - startCenterX) * eased;
+        const centerY = startCenterY + (targetCenterY - startCenterY) * eased - Math.sin(dropProgress * Math.PI) * 36;
+        const width = startWidth + (startWidth * 0.38 - startWidth) * eased;
+        const height = width * (startHeight / startWidth);
+        const rotation = dropProgress * 8;
+
+        const opacity = 1;
+        cursorEnabled = dropProgress >= 0.96 && section2Rect.top < window.innerHeight * 0.15;
+
+        fallingCup.style.width = `${width}px`;
+        fallingCup.style.height = `${height}px`;
+        fallingCup.style.opacity = `${opacity}`;
+        fallingCup.style.transform = `translate(${centerX - width / 2}px, ${centerY - height / 2}px) rotate(${rotation}deg)`;
+      };
+
+      const requestUpdate = () => {
+        if (frameRequested) return;
+        frameRequested = true;
+        requestAnimationFrame(updateDrop);
+      };
+
+      window.addEventListener('scroll', requestUpdate, { passive: true });
+      window.addEventListener('resize', requestUpdate);
+      document.querySelectorAll('.mix-state').forEach(state => {
+        state.addEventListener('change', () => {
+          finishedRequested = step5.checked;
+          requestUpdate();
+        });
+      });
+      document.querySelectorAll('.mix-zone--5, .section-pagination .pagination-step:nth-child(5)').forEach(control => {
+        control.addEventListener('mouseenter', () => {
+          finishedRequested = true;
+          requestUpdate();
+        });
+      });
+      window.addEventListener('mousemove', event => {
+        if (!cursorEnabled) return;
+        const section2Rect = section2.getBoundingClientRect();
+        const pointerInsideSection2 = event.clientX >= section2Rect.left
+          && event.clientX <= section2Rect.right
+          && event.clientY >= section2Rect.top
+          && event.clientY <= section2Rect.bottom;
+
+        if (!pointerInsideSection2) {
+          if (cursorBaseCenter) {
+            section2.style.setProperty('--cursor-x', '0px');
+            section2.style.setProperty('--cursor-y', '0px');
+            cursorPointer = null;
+            requestUpdate();
+          }
+          return;
+        }
+
+        if (!cursorBaseCenter) {
+          section2.style.setProperty('--cursor-x', '0px');
+          section2.style.setProperty('--cursor-y', '0px');
+          const rect = bag.getBoundingClientRect();
+          cursorBaseCenter = {
+            x: rect.left + rect.width / 2,
+            y: rect.top + rect.height / 2
+          };
+        }
+        const pageZoom = parseFloat(getComputedStyle(document.querySelector('.page')).zoom) || 1;
+        const offsetX = (event.clientX - cursorBaseCenter.x) / pageZoom;
+        const offsetY = (event.clientY - cursorBaseCenter.y) / pageZoom;
+        cursorPointer = { x: event.clientX, y: event.clientY };
+        section2.style.setProperty('--cursor-x', `${offsetX}px`);
+        section2.style.setProperty('--cursor-y', `${offsetY}px`);
+        requestUpdate();
+      });
+      bag.addEventListener('transitionend', event => {
+        if (event.propertyName === 'transform') requestUpdate();
+      });
+      requestUpdate();
+    })();
+  </script>
 </body>
 </html>
 
