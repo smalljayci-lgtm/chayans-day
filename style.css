@@ -90,10 +90,10 @@ p, h1, h2, h3, ul { margin: 0; padding: 0; }
 .mix-zone { position: absolute; width: 58px; height: 58px; border-radius: 50%; pointer-events: auto; }
 .mix-zone::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(168, 31, 48, .42); transition: transform .18s ease, background-color .18s ease; }
 .mix-zone:hover::after { transform: translate(-50%, -50%) scale(1.6); background: #a81f30; }
-.mix-zone--1 { left: 111px; top: -29px; cursor: url("assets/tea-cursors/teapot.png") 120 70, auto; }
-.mix-zone--2 { left: 235px; top: 7px; cursor: url("assets/tea-cursors/milk-pitcher.png") 118 68, auto; }
-.mix-zone--3 { left: 218px; top: 76px; cursor: url("assets/tea-cursors/piping-bag.png") 4 124, auto; }
-.mix-zone--4 { left: 5px; top: 76px; cursor: url("assets/tea-cursors/spoon.png") 20 72, auto; }
+.mix-zone--1 { left: 111px; top: -29px; cursor: url("https://res.cloudinary.com/x9shjvco/image/upload/v1796113093/teapot.png") 120 70, auto; }
+.mix-zone--2 { left: 235px; top: 7px; cursor: url("https://res.cloudinary.com/x9shjvco/image/upload/v1796113093/milk-pitcher.png") 118 68, auto; }
+.mix-zone--3 { left: 218px; top: 76px; cursor: url("https://res.cloudinary.com/x9shjvco/image/upload/v1796113093/piping-bag.png") 4 124, auto; }
+.mix-zone--4 { left: 5px; top: 76px; cursor: url("https://res.cloudinary.com/x9shjvco/image/upload/v1796113093/spoon.png") 20 72, auto; }
 .mix-zone--5 { left: -13px; top: 7px; cursor: pointer; }
 .mix-instruction { position: absolute; z-index: 11; left: -205px; top: 44%; width: 190px; color: #393939; text-align: right; pointer-events: none; }
 .mix-instruction p { margin-bottom: 9px; color: #a81f30; font-size: 15px; letter-spacing: 2px; }
