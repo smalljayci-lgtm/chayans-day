@@ -126,6 +126,12 @@ p, h1, h2, h3, ul { margin: 0; padding: 0; }
 .section1-stage:has(.mix-zone--3:hover) .mix-step-copy--3,
 .section1-stage:has(.mix-zone--4:hover) .mix-step-copy--4,
 .section1-stage:has(.mix-zone--5:hover) .mix-step-copy--5 { display: block; }
+.section1-stage:has(.pagination-step:hover) .mix-step-copy { display: none; }
+.section1-stage:has(.pagination-step:nth-child(1):hover) .mix-step-copy--1,
+.section1-stage:has(.pagination-step:nth-child(2):hover) .mix-step-copy--2,
+.section1-stage:has(.pagination-step:nth-child(3):hover) .mix-step-copy--3,
+.section1-stage:has(.pagination-step:nth-child(4):hover) .mix-step-copy--4,
+.section1-stage:has(.pagination-step:nth-child(5):hover) .mix-step-copy--5 { display: block; }
 
 /* Chapter 2: section2 */
 .section2 .chapter-illustration { position: absolute; left: 380px; top: 34px; width: 559px; height: 832px; }
