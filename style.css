@@ -1054,3 +1054,106 @@ body > .header { z-index:60; }
 .homepage-intro .intro-explore > span:first-child { animation:intro-explore-float 2.4s ease-in-out infinite; }
 @keyframes intro-explore-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }
 @media (prefers-reduced-motion:reduce) { .homepage-intro .intro-explore > span:first-child { animation:none; } }
+/* 未进入章节时，制茶导航与其他项目颜色一致。 */
+.main-navigation__link--active { color:#393939; }
+@supports (animation-timeline:view()) {
+  .main-navigation__item:nth-child(1) .main-navigation__link { animation-name:navigation-active; }
+}
+/* 所有章节使用与首页相同的纸纹，并覆盖整个章节。 */
+body { background:#faf7ef url("https://res.cloudinary.com/x9shjvco/image/upload/v1796239027/paper.webp") center / cover no-repeat fixed; }
+.home-shell .home-screen:not(.home-page-intercut) { background-size:cover; }
+.page { background:transparent; }
+.page > .background { display:none; }
+.page .main > section { background:#faf7ef url("https://res.cloudinary.com/x9shjvco/image/upload/v1796239027/paper.webp") center / cover no-repeat; }
+.page .section1-stage { background:transparent; }
+/* 平板与手机：标题在场景上方，场景靠近底部，保留探索按钮空间。 */
+@media (max-width:1199px) and (pointer:coarse), (min-width:1200px) and (max-width:1400px) and (pointer:coarse) {
+  .home-shell .homepage-intro .intro-illustration {
+    top:auto;
+    bottom:76px;
+    left:50%;
+    width:min(100%, max(300px, calc((100svh - 290px) * 1.4)));
+    height:auto;
+    aspect-ratio:2 / 1;
+    transform:translateX(-50%);
+  }
+  .home-shell .homepage-intro .intro-title {
+    left:50%;
+    top:-8px;
+    width:min(78%, 50svh);
+    height:auto;
+    aspect-ratio:816 / 353;
+    transform:translate(-50%, -100%);
+  }
+  .home-shell .homepage-intro .intro-title img:first-child { left:0; top:0; width:74.4%; height:auto; }
+  .home-shell .homepage-intro .intro-title img:last-child { left:37.25%; top:51.56%; width:62.75%; height:auto; }
+  .home-shell .homepage-intro .intro-explore { top:auto; bottom:14px; }
+}
+
+/* 手机与平板上的路线以场景图的尺寸和位置为基准。 */
+@media (max-width:1400px) and (pointer:coarse) and (prefers-reduced-motion:no-preference) {
+  .home-shell .homepage-intro .home-canvas {
+    --intro-scene-width:min(100vw, max(300px, calc((100svh - 290px) * 1.4)));
+    --intro-scene-left:calc((100% - var(--intro-scene-width)) / 2);
+    --intro-scene-top:calc(100% - 76px - var(--intro-scene-width) / 2);
+  }
+  .home-shell .homepage-intro:has(#intro-skate-a:checked, #intro-skate-b:checked) .intro-skate-girl {
+    width:clamp(42px, 12vw, 105px);
+    height:auto;
+    aspect-ratio:316 / 332;
+    bottom:auto;
+    offset-path:none;
+    transform-origin:center bottom;
+    animation:intro-mobile-skate 6s linear both;
+  }
+  @keyframes intro-mobile-skate {
+    0%, 10% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .156); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .112); transform:translate(-50%, -100%); }
+    22% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .39); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .15); transform:translate(-50%, -100%); }
+    29% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .38); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .20); transform:translate(-50%, -100%); }
+    38% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .48); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .215); transform:translate(-50%, -100%); }
+    52% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .70); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .19); transform:translate(-50%, -100%); }
+    60% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .79); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .23); transform:translate(-50%, -100%); }
+    66% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .74); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .27); transform:translate(-50%, -100%); }
+    73% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .85); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .31); transform:translate(-50%, -100%); }
+    83% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .63); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .38); transform:translate(-50%, -100%); }
+    91% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .34); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .45); transform:translate(-50%, -100%); }
+    100% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .72); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .49); transform:translate(-50%, -100%); }
+  }
+  .home-shell .homepage-intro:has(#intro-skate-b:checked) .intro-skate-girl { animation-name:intro-mobile-skate-replay; }
+  @keyframes intro-mobile-skate-replay {
+    0%, 10% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .156); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .112); transform:translate(-50%, -100%); }
+    22% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .39); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .15); transform:translate(-50%, -100%); }
+    29% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .38); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .20); transform:translate(-50%, -100%); }
+    38% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .48); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .215); transform:translate(-50%, -100%); }
+    52% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .70); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .19); transform:translate(-50%, -100%); }
+    60% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .79); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .23); transform:translate(-50%, -100%); }
+    66% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .74); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .27); transform:translate(-50%, -100%); }
+    73% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .85); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .31); transform:translate(-50%, -100%); }
+    83% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .63); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .38); transform:translate(-50%, -100%); }
+    91% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .34); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .45); transform:translate(-50%, -100%); }
+    100% { left:calc(var(--intro-scene-left) + var(--intro-scene-width) * .72); top:calc(var(--intro-scene-top) + var(--intro-scene-width) * .49); transform:translate(-50%, -100%); }
+  }
+}
+
+/* 平板上的饮品标题与描述组成统一的文字栏。 */
+@media (min-width:768px) and (max-width:1400px) and (pointer:coarse) {
+  .home-shell .home-screen:not(.homepage-intro) .home-title {
+    --tablet-title-size:clamp(42px, min(7vw, 9svh), 82px);
+    left:50%;
+    top:26%;
+    width:33%;
+    height:auto;
+    font-size:var(--tablet-title-size);
+    line-height:1.08;
+    letter-spacing:.03em;
+  }
+  .home-shell .home-screen:not(.homepage-intro) .home-desc {
+    left:50%;
+    top:calc(26% + clamp(42px, min(7vw, 9svh), 82px) * 2.16 + 2svh);
+    width:33%;
+    font-size:clamp(14px, min(1.8vw, 2.3svh), 19px);
+    line-height:1.6;
+    letter-spacing:.05em;
+    overflow-wrap:anywhere;
+  }
+}
